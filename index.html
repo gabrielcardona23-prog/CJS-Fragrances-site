@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CJS Fragrances | Luxury-Inspired Fragrance Collection</title>
+<meta name="description" content="CJS Fragrances: a curated library of luxury-inspired scents in 50ml, 100ml and 1/3oz roll-on sizes.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f7f2e8;--ink:#141210;--gold:#b89b5e;--mute:#6f675a;--line:#ddd3bf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Jost,sans-serif;font-weight:300;line-height:1.7}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.02em;margin:0}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(247,242,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 5vw}
+header img{height:58px;display:block}
+nav{display:flex;gap:28px;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+nav a{text-decoration:none}nav a:hover{color:var(--gold)}nav.r{justify-content:flex-end}
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 6vw;border-bottom:1px solid var(--line)}
+.hero img{width:min(300px,60vw);margin-bottom:28px}
+.hero h1{font-size:clamp(34px,5vw,60px);max-width:14em}
+.hero p{max-width:34em;color:var(--mute);margin:18px 0 34px}
+.btn{display:inline-block;border:1px solid var(--ink);padding:14px 38px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;background:none;cursor:pointer;color:var(--ink);font-family:inherit}
+.btn:hover{background:var(--ink);color:var(--ivory)}.btn.gold{background:var(--ink);color:var(--ivory);border-color:var(--ink)}.btn.gold:hover{background:var(--gold);border-color:var(--gold)}
+section{padding:90px 6vw}.wrap{max-width:1200px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);text-align:center}
+.title{font-size:clamp(30px,4vw,46px);text-align:center;margin:8px 0 14px}
+.rule{width:60px;height:1px;background:var(--gold);margin:0 auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:#fffdf8;border:1px solid var(--line);padding:26px 22px;cursor:pointer;transition:.25s;display:flex;flex-direction:column;gap:6px;min-height:170px}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.card .br{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.card h3{font-size:21px;line-height:1.25}.card .tag{margin-top:auto;font-size:12px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.dark{background:var(--ink);color:var(--ivory)}.dark .card{background:#1d1a17;border-color:#35302a}.dark .title{color:var(--ivory)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:34px}
+.tools input,.tools select{font:inherit;padding:12px 16px;border:1px solid var(--line);background:#fffdf8;min-width:200px;color:var(--ink)}
+.tools input{min-width:280px}
+.count{text-align:center;color:var(--mute);font-size:14px;margin-bottom:24px}
+.more{text-align:center;margin-top:40px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about p{color:#3a342b}.sizes{display:flex;gap:30px;flex-wrap:wrap;margin-top:24px}.sizes div{border-top:1px solid var(--gold);padding-top:10px;font-family:'Cormorant Garamond',serif;font-size:22px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}.info h3{font-size:26px;margin-bottom:8px}.info p{color:#3a342b;margin:0}
+.modal{position:fixed;inset:0;background:rgba(20,18,16,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}.box{background:var(--ivory);max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:46px 40px;position:relative}
+.x{position:absolute;top:14px;right:18px;font-size:28px;background:none;border:0;cursor:pointer}
+.box h2{font-size:34px;margin:6px 0 4px}.box .code{font-size:12px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+.notes{margin:26px 0;border-top:1px solid var(--line)}.notes div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.notes b{font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+footer{background:var(--ink);color:#cfc6b4;text-align:center;padding:60px 6vw 40px;font-size:14px}footer img{width:110px;margin-bottom:16px}
+@media(max-width:760px){header{grid-template-columns:auto 1fr}nav.l{display:none}nav.r{gap:16px;font-size:11px}.about{grid-template-columns:1fr;gap:30px}.box{padding:36px 22px}}
+</style></head><body>
+<header><nav class="l"><a href="#collection">Collection</a><a href="#best">Best Sellers</a></nav><a href="#top"><img src="assets/logo-black.png" alt="CJS Fragrances"></a><nav class="r"><a href="#about">About</a><a href="#policies">Policies</a><a href="#contact">Contact</a></nav></header>
+<main id="top">
+<div class="hero"><img src="assets/logo-black.png" alt="CJS monogram with crown"><h1>Luxury-inspired scents for every style and occasion</h1><p>A curated library of more than a thousand fragrances in 50ml, 100ml and 1/3oz roll-on sizes.</p><a class="btn" href="#collection">Explore the collection</a></div>
+<section id="best"><div class="wrap"><div class="eyebrow">Favorites</div><h2 class="title">Best Sellers</h2><div class="rule"></div><div class="grid" id="bestGrid"></div></div></section>
+<section id="collection" class="dark"><div class="wrap"><div class="eyebrow">The Library</div><h2 class="title">The Collection</h2><div class="rule"></div>
+<div class="tools"><input id="q" type="search" placeholder="Search by code, name or brand"><select id="g"><option value="">All</option><option>Men</option><option>Women</option><option>Unisex</option></select><select id="b"><option value="">All brands</option></select><select id="o"><option value="code">Sort: Code</option><option value="name">Sort: Name</option><option value="brand">Sort: Brand</option></select></div>
+<div class="count" id="count"></div><div class="grid" id="grid"></div><div class="more"><button class="btn" id="more" style="color:#f7f2e8;border-color:#f7f2e8">Load more</button></div></div></section>
+<section id="about"><div class="wrap about"><div><div class="eyebrow" style="text-align:left">Our House</div><h2 class="title" style="text-align:left">About CJS Fragrances</h2><p>CJS Fragrances is a curated library of luxury-inspired scents, designed for every style and occasion. Each fragrance is listed by its CJS code, so finding and ordering your favorite is simple.</p><div class="sizes"><div>50ml</div><div>100ml</div><div>1/3oz roll-on</div></div></div><div style="text-align:center"><img src="assets/logo-black.png" alt="" style="width:min(340px,80%)"></div></div></section>
+<section id="policies" style="background:#efe8d8"><div class="wrap"><div class="eyebrow">Good to Know</div><h2 class="title">Ordering, Shipping &amp; Returns</h2><div class="rule"></div><div class="info"><div><h3>How to order</h3><p>Choose your fragrance, note its CJS code and send us an inquiry with your preferred size. We will confirm availability and payment details with you directly.</p></div><div><h3>Shipping</h3><p>Shipping details and timelines will be shared when you place an order. [Add your shipping rates, regions and processing time.]</p></div><div><h3>Returns &amp; refunds</h3><p>[Add your return and refund policy here.]</p></div></div></div></section>
+<section id="contact"><div class="wrap" style="text-align:center"><div class="eyebrow">Get in Touch</div><h2 class="title">Contact</h2><div class="rule"></div><p>Questions, custom requests, or ready to order?</p><p><a class="btn gold" href="mailto:hello@cjsfragrances.com">Email CJS Fragrances</a></p><p style="color:var(--mute)">[Add phone, Instagram and business address.]</p></div></section>
+</main>
+<footer><img src="assets/logo-white.png" alt="CJS Fragrances"><div>&copy; <span id="yr"></span> CJS Fragrances. All rights reserved.</div><div style="margin-top:8px;font-size:12px;opacity:.7">Fragrances are inspired by designer scents and are not affiliated with the brands referenced.</div></footer>
+<div class="modal" id="m"><div class="box"><button class="x" id="mx" aria-label="Close">&times;</button><div class="code" id="mc"></div><h2 id="mt"></h2><div style="color:var(--mute)" id="ms"></div><div class="notes" id="mn"></div><a class="btn gold" id="mi" href="#">Inquire to order</a></div></div>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+let P=[],F=[],shown=0;const STEP=48,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const title=p=>p.d.split('\u2014').pop().replace(/^\s*Inspired by\s*/i,'').trim();
+const card=p=>`<div class="card" data-s="${p.s}"><div class="br">${esc(p.b)}</div><h3>${esc(p.c)}</h3><div style="font-size:15px;color:inherit;opacity:.8">${esc(p.d.split('\u2014').slice(1).join('\u2014').trim()||p.d)}</div><div class="tag">${p.g}</div></div>`;
+function render(reset){if(reset){shown=0;$('grid').innerHTML=''}const n=F.slice(shown,shown+STEP);$('grid').insertAdjacentHTML('beforeend',n.map(card).join(''));shown+=n.length;$('more').style.display=shown<F.length?'inline-block':'none';$('count').textContent=F.length.toLocaleString()+' fragrances'}
+function filter(){const q=$('q').value.toLowerCase().trim(),g=$('g').value,b=$('b').value,o=$('o').value;
+F=P.filter(p=>(!g||p.g===g)&&(!b||p.b===b)&&(!q||(p.c+' '+p.d+' '+p.b).toLowerCase().includes(q)));
+F.sort((a,c)=>o==='brand'?a.b.localeCompare(c.b)||a.c.localeCompare(c.c):o==='name'?title(a).localeCompare(title(c)):a.c.localeCompare(c.c));render(true)}
+function openP(s){const p=P.find(x=>x.s===s);if(!p)return;$('mc').textContent=p.c;$('mt').textContent=p.d.split('\u2014').slice(1).join('\u2014').trim()||p.d;$('ms').textContent=p.b+' \u00b7 '+p.g;
+$('mn').innerHTML=[['Top',p.t],['Heart',p.h],['Base',p.n]].filter(x=>x[1]).map(x=>`<div><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('');
+$('mi').href='mailto:hello@cjsfragrances.com?subject='+encodeURIComponent('Order inquiry: '+p.c)+'&body='+encodeURIComponent('Hello, I would like to order '+p.d+'.\nSize (50ml / 100ml / 1/3oz roll-on):\nQuantity:\n');
+$('m').classList.add('on');history.replaceState(null,'','#/fragrance/'+p.s)}
+function closeP(){$('m').classList.remove('on');history.replaceState(null,'','#collection')}
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openP(c.dataset.s);if(e.target===$('m')||e.target===$('mx'))closeP()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+['q','g','b','o'].forEach(i=>$(i).addEventListener('input',filter));$('more').onclick=()=>render(false);
+fetch('products.json').then(r=>r.json()).then(d=>{P=d;[...new Set(P.map(p=>p.b))].sort().forEach(b=>$('b').insertAdjacentHTML('beforeend',`<option>${esc(b)}</option>`));
+$('bestGrid').innerHTML=P.filter(p=>p.bs).map(card).join('');filter();const m=location.hash.match(/#\/fragrance\/(.+)/);if(m)openP(m[1])});
+</script></body></html>
