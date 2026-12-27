@@ -1,9 +1,11 @@
+
+// Prices and weights are set here. Prices are in cents.
 const SIZES = {
   '50ml':   { label: '50ml',          cents: 3000, oz: 9 },
   '100ml':  { label: '100ml',         cents: 5500, oz: 14 },
   'roll':   { label: '1/3oz roll-on', cents: 700,  oz: 3 },
 };
-const PACKAGING_OZ = 4;
+const PACKAGING_OZ = 4;          // box, padding, mailer
 const MAX_QTY_PER_LINE = 25;
 
 function cleanItems(items) {
@@ -27,6 +29,7 @@ function totals(items) {
   return { subtotal, oz, count };
 }
 
+// Fallback estimate (USPS Ground Advantage retail, typical zones) used when live rates are unavailable.
 function estimateCents(oz) {
   const lb = oz / 16;
   if (lb <= 1) return 1200;
@@ -80,6 +83,13 @@ async function uspsRateCents(oz, count, zip) {
   return Math.round(price * 100);
 }
 
+// Connecticut sales tax: 6.35% on goods and shipping when the order ships to a Connecticut ZIP (060-069).
+const TAX_RATE = Number(process.env.TAX_RATE || 0.0635);
+function taxCents(zip, subtotal, shipping) {
+  const z = Number(String(zip).slice(0, 3));
+  return z >= 60 && z <= 69 ? Math.round((subtotal + shipping) * TAX_RATE) : 0;
+}
+
 async function quote(rawItems, zip) {
   const items = cleanItems(rawItems);
   zip = String(zip || '').trim().slice(0, 5);
@@ -93,7 +103,8 @@ async function quote(rawItems, zip) {
   }
   if (ship === undefined) ship = estimateCents(t.oz);
   ship += Math.round(Number(process.env.HANDLING_FEE || 0) * 100);
-  return { items, zip, subtotal: t.subtotal, shipping: ship, total: t.subtotal + ship, source };
+  const tax = taxCents(zip, t.subtotal, ship);
+  return { items, zip, subtotal: t.subtotal, shipping: ship, tax, total: t.subtotal + ship + tax, source };
 }
 
-module.exports = { SIZES, quote };
+module.exports = { SIZES, quote, taxCents, TAX_RATE };
