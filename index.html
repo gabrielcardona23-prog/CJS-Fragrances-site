@@ -63,6 +63,16 @@ footer{background:var(--ink);color:#cfc6b4;text-align:center;padding:60px 6vw 40
 .facts{margin:20px 0 0;border-top:1px solid var(--line)}.facts div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.facts b{font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase}.tools select{min-width:170px}.abt .notes{margin-top:0;border-top:0}
 @media(max-width:760px){.pgrid{grid-template-columns:1fr;gap:22px}.pimg{min-height:240px;position:static}.box.pp{padding:36px 20px}}
 @media(max-width:760px){header{grid-template-columns:auto 1fr}nav.l{display:none}nav.r{gap:16px;font-size:11px}.about{grid-template-columns:1fr;gap:30px}.box{padding:36px 22px}}
+
+.cb{position:fixed;right:22px;bottom:22px;z-index:45;background:var(--ink);color:#fff;border:1px solid var(--gold);padding:14px 22px;font:500 12px Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.25)}.cb:hover{background:var(--gold)}
+.cp{position:fixed;right:22px;bottom:22px;z-index:46;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 44px);background:#fff;border:1px solid var(--line);box-shadow:0 18px 60px rgba(0,0,0,.3);display:none;flex-direction:column}.cp.on{display:flex}
+.ch{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}.ch b{font:500 22px 'Cormorant Garamond',serif;letter-spacing:.04em}.ch small{display:block;font-size:11px;letter-spacing:.14em;color:#cfc6b4;text-transform:uppercase}.ch button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.cm{flex:1;overflow:auto;padding:16px;background:#faf8f4;display:flex;flex-direction:column;gap:10px}
+.mg{max-width:88%;padding:10px 13px;font-size:14px;line-height:1.55;border:1px solid var(--line);background:#fff;color:var(--ink);word-wrap:break-word}.mg.u{align-self:flex-end;background:var(--ink);color:#fff;border-color:var(--ink)}.mg a{color:var(--gold);font-weight:500;text-decoration:underline}.mg.u a{color:#fff}
+.cs{display:flex;flex-wrap:wrap;gap:6px}.cs button{border:1px solid var(--gold);background:#fff;color:var(--ink);padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}.cs button:hover{background:var(--gold);color:#fff}
+.cf{display:flex;border-top:1px solid var(--line)}.cf input{flex:1;border:0;padding:14px;font:inherit;font-size:14px;outline:0;min-width:0}.cf button{border:0;background:var(--ink);color:#fff;padding:0 18px;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}.cf button:disabled{opacity:.5}
+.cn{font-size:11px;color:var(--mute);padding:6px 14px 10px;text-align:center}
+@media(max-width:560px){.cp{right:0;bottom:0;width:100vw;max-width:100vw;height:100vh;max-height:100vh}.cb{right:14px;bottom:14px}}
 </style></head><body>
 <header><nav class="l"><a href="#collection">Collection</a><a href="#best">Best Sellers</a></nav><a href="#top"><img src="logo-black.png" alt="CJS Fragrances"></a><nav class="r"><a href="#about">About</a><a href="#policies">Policies</a><a href="#contact">Contact</a><a href="#" id="cartBtn">Cart (<span id="cc">0</span>)</a></nav></header>
 <main id="top">
@@ -87,8 +97,8 @@ footer{background:var(--ink);color:#cfc6b4;text-align:center;padding:60px 6vw 40
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer"><header><h2>Your Cart</h2><button class="x" id="dx" style="position:static" aria-label="Close">&times;</button></header><div class="dbody" id="dbody"></div>
 <div class="dfoot"><div class="row"><span>Subtotal</span><span id="dsub">$0.00</span></div><div class="zip"><input id="zip" inputmode="numeric" maxlength="5" placeholder="Delivery ZIP code"><button class="btn" id="zgo">Get shipping</button></div>
-<div class="row"><span>USPS shipping</span><span id="dship">&mdash;</span></div><div class="row" style="font-size:20px;font-family:'Cormorant Garamond',serif"><span>Total</span><span id="dtot">&mdash;</span></div>
-<div class="msg" id="dmsg">Ships within the United States via USPS Ground Advantage.</div><button class="btn gold" id="pay" style="width:100%;margin-top:10px" disabled>Checkout</button></div></aside>
+<div class="row"><span>USPS shipping</span><span id="dship">&mdash;</span></div><div class="row" id="trow" style="display:none"><span>CT sales tax (6.35%)</span><span id="dtax"></span></div><div class="row" style="font-size:20px;font-family:'Cormorant Garamond',serif"><span>Total</span><span id="dtot">&mdash;</span></div>
+<div class="msg" id="dmsg">Ships within the United States via USPS Ground Advantage. Connecticut orders include 6.35% sales tax.</div><button class="btn gold" id="pay" style="width:100%;margin-top:10px" disabled>Checkout</button></div></aside>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 let P=[],F=[],shown=0;const STEP=48,$=id=>document.getElementById(id);
@@ -118,7 +128,7 @@ const money=c=>'$'+(c/100).toFixed(2);
 const save=()=>{localStorage.setItem('cjsCart',JSON.stringify(cart));$('cc').textContent=cart.reduce((a,i)=>a+i.qty,0);quote=null};
 function drawCart(){save();const sub=cart.reduce((a,i)=>a+SIZES[i.size].p*100*i.qty,0);
 $('dbody').innerHTML=cart.length?cart.map((i,n)=>`<div class="li"><div><b>${esc(i.code)}</b><br><small>${esc(i.name)} \u00b7 ${SIZES[i.size].l}</small></div><div>$${(SIZES[i.size].p*i.qty).toFixed(2)}</div><div class="q"><button data-d="-1" data-n="${n}">&minus;</button>${i.qty}<button data-d="1" data-n="${n}">+</button></div><div style="text-align:right"><button class="rm" data-r="${n}">Remove</button></div></div>`).join(''):'<p style="color:var(--mute);padding-top:20px">Your cart is empty.</p>';
-$('dsub').textContent=money(sub);$('dship').textContent='\u2014';$('dtot').textContent='\u2014';$('pay').disabled=true;$('dmsg').className='msg';$('dmsg').textContent='Enter your ZIP code to see USPS shipping.'}
+$('dsub').textContent=money(sub);$('dship').textContent='\u2014';$('trow').style.display='none';$('dtot').textContent='\u2014';$('pay').disabled=true;$('dmsg').className='msg';$('dmsg').textContent='Enter your ZIP code to see USPS shipping.'}
 function openCart(){drawCart();$('drawer').classList.add('on');$('shade').classList.add('on')}
 function closeCart(){$('drawer').classList.remove('on');$('shade').classList.remove('on')}
 function drawOpts(){$('mo').innerHTML=Object.keys(SIZES).map(k=>`<label class="${k===curSize?'sel':''}" data-k="${k}"><small>${SIZES[k].l}</small><b>$${SIZES[k].p}</b></label>`).join('');$('mp').textContent='$'+SIZES[curSize].p.toFixed(2)}
@@ -128,10 +138,33 @@ $('cartBtn').onclick=e=>{e.preventDefault();openCart()};$('dx').onclick=closeCar
 $('mo').onclick=e=>{const l=e.target.closest('label');if(l){curSize=l.dataset.k;drawOpts()}};
 $('ma').onclick=()=>{if(!cur)return;const q=Math.max(1,Math.min(25,parseInt($('mq').value)||1));const f=cart.find(i=>i.s===cur.s&&i.size===curSize);if(f)f.qty=Math.min(25,f.qty+q);else cart.push({s:cur.s,code:cur.c,name:title(cur),size:curSize,qty:q});closeP();openCart()};
 $('dbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!==undefined)cart.splice(+b.dataset.r,1);else{const i=cart[+b.dataset.n];i.qty=Math.max(1,Math.min(25,i.qty+ +b.dataset.d))}drawCart()};
-$('zgo').onclick=async()=>{$('dmsg').className='msg';$('dmsg').textContent='Checking USPS rates...';try{if(!cart.length)throw new Error('Your cart is empty.');quote=await api('/api/shipping');$('dship').textContent=money(quote.shipping);$('dtot').textContent=money(quote.total);$('pay').disabled=false;$('dmsg').textContent=quote.source==='usps'?'Live USPS Ground Advantage rate for your ZIP code.':'USPS Ground Advantage estimate for your ZIP code.'}catch(err){$('dmsg').className='msg err';$('dmsg').textContent=err.message}};
-$('zip').addEventListener('input',()=>{$('pay').disabled=true;$('dship').textContent='\u2014';$('dtot').textContent='\u2014'});
+$('zgo').onclick=async()=>{$('dmsg').className='msg';$('dmsg').textContent='Checking USPS rates...';try{if(!cart.length)throw new Error('Your cart is empty.');quote=await api('/api/shipping');$('dship').textContent=money(quote.shipping);$('trow').style.display=quote.tax>0?'flex':'none';$('dtax').textContent=money(quote.tax||0);$('dtot').textContent=money(quote.total);$('pay').disabled=false;$('dmsg').textContent=quote.source==='usps'?'Live USPS Ground Advantage rate for your ZIP code.':'USPS Ground Advantage estimate for your ZIP code.'}catch(err){$('dmsg').className='msg err';$('dmsg').textContent=err.message}};
+$('zip').addEventListener('input',()=>{$('pay').disabled=true;$('dship').textContent='\u2014';$('trow').style.display='none';$('dtot').textContent='\u2014'});
 $('pay').onclick=async()=>{$('pay').disabled=true;$('dmsg').className='msg';$('dmsg').textContent='Taking you to secure checkout...';try{const j=await api('/api/checkout');location.href=j.url}catch(err){$('dmsg').className='msg err';$('dmsg').textContent=err.message;$('pay').disabled=false}};
 $('cc').textContent=cart.reduce((a,i)=>a+i.qty,0);
-fetch('products.json').then(r=>r.json()).then(d=>{P=d;[...new Set(P.map(p=>p.b))].sort().forEach(b=>$('b').insertAdjacentHTML('beforeend',`<option>${esc(b)}</option>`));
+fetch('products.json?v=20261226').then(r=>r.json()).then(d=>{P=d;[...new Set(P.map(p=>p.b))].sort().forEach(b=>$('b').insertAdjacentHTML('beforeend',`<option>${esc(b)}</option>`));
 $('bestGrid').innerHTML=P.filter(p=>p.bs).map(card).join('');filter();const m=location.hash.match(/#\/fragrance\/(.+)/);if(m)openP(m[1])});
+</script>
+<button class="cb" id="cbtn" aria-label="Open chat">Ask CJS</button>
+<div class="cp" id="cpan" role="dialog" aria-label="CJS Fragrances assistant"><div class="ch"><div><b>CJS Assistant</b><small>Fragrance help &amp; ordering</small></div><button id="cx" aria-label="Close chat">&times;</button></div>
+<div class="cm" id="cmsg"></div><form class="cf" id="cform"><input id="cin" maxlength="500" autocomplete="off" placeholder="Ask about scents, sizes, shipping..."><button id="csend" type="submit">Send</button></form>
+<div class="cn">AI assistant. For orders, returns or special requests: Sales@CJSFragrances.com</div></div>
+<script>
+(function(){const cb=$('cbtn'),cp=$('cpan'),box=$('cmsg'),inp=$('cin'),btn=$('csend');
+let hist=[];try{hist=JSON.parse(sessionStorage.getItem('cjsChat')||'[]')}catch(e){}
+const md=s=>esc(s).replace(/\[([^\]]+)\]\(#\/fragrance\/([a-z0-9\-]+)\)/gi,(m,t,sl)=>'<a href="#/fragrance/'+sl+'" class="cl" data-s="'+sl+'">'+t+'</a>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+function add(role,text){const d=document.createElement('div');d.className='mg'+(role==='user'?' u':'');d.innerHTML=role==='user'?esc(text):md(text);box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+function save(){try{sessionStorage.setItem('cjsChat',JSON.stringify(hist.slice(-12)))}catch(e){}}
+function welcome(){add('assistant','Welcome to CJS Fragrances. I can help you find a scent, compare sizes, or explain shipping. What are you shopping for?');
+const s=document.createElement('div');s.className='cs';['A fresh summer scent for men','Something sweet for women','Smells like Aventus','Shipping & delivery'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{s.remove();send(t)};s.appendChild(b)});box.appendChild(s)}
+function open_(){cp.classList.add('on');cb.style.display='none';if(!box.children.length){if(hist.length)hist.forEach(m=>add(m.role,m.content));else welcome()}setTimeout(()=>inp.focus(),50)}
+function close_(){cp.classList.remove('on');cb.style.display=''}
+async function send(text){text=text.trim();if(!text)return;add('user',text);hist.push({role:'user',content:text});inp.value='';btn.disabled=true;const w=add('assistant','Typing...');
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10),cart:cart.map(i=>({code:i.code,name:i.name,size:i.size,qty:i.qty})),zip:$('zip').value.trim()})});const j=await r.json();
+let reply=j.reply;if(!r.ok||!reply)reply=r.status===429?'We are getting a lot of questions right now. Please try again in a few minutes, or email Sales@CJSFragrances.com.':'Sorry, the assistant is unavailable right now. You can reach us at Sales@CJSFragrances.com or (475) 336-7999.';
+w.innerHTML=md(reply);if(r.ok&&j.reply){hist.push({role:'assistant',content:reply});save()}else hist.pop()}catch(e){w.innerHTML=md('Sorry, something went wrong. Please email Sales@CJSFragrances.com.');hist.pop()}
+btn.disabled=false;box.scrollTop=box.scrollHeight}
+cb.onclick=open_;$('cx').onclick=close_;$('cform').onsubmit=e=>{e.preventDefault();send(inp.value)};
+box.addEventListener('click',e=>{const a=e.target.closest('a.cl');if(!a)return;e.preventDefault();if(window.innerWidth<=560)close_();openP(a.dataset.s)});
+})();
 </script></body></html>
