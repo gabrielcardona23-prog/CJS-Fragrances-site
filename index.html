@@ -60,6 +60,7 @@ footer{background:var(--ink);color:#cfc6b4;text-align:center;padding:60px 6vw 40
 .lab{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-top:14px}.opts label small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 .buyrow .btn.gold{flex:1;min-width:200px}.abt{margin-top:30px}.abt h3,.rel h3{font-size:26px}.notes small{display:block;color:var(--mute);font-weight:300;letter-spacing:0;text-transform:none;font-size:12px;margin-top:2px}
 .rel{margin-top:44px;border-top:1px solid var(--line);padding-top:30px}.rel .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-top:16px}.rel .card{min-height:130px;padding:18px}.rel .card h3{font-size:18px}
+.facts{margin:20px 0 0;border-top:1px solid var(--line)}.facts div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.facts b{font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase}.tools select{min-width:170px}.abt .notes{margin-top:0;border-top:0}
 @media(max-width:760px){.pgrid{grid-template-columns:1fr;gap:22px}.pimg{min-height:240px;position:static}.box.pp{padding:36px 20px}}
 @media(max-width:760px){header{grid-template-columns:auto 1fr}nav.l{display:none}nav.r{gap:16px;font-size:11px}.about{grid-template-columns:1fr;gap:30px}.box{padding:36px 22px}}
 </style></head><body>
@@ -68,7 +69,7 @@ footer{background:var(--ink);color:#cfc6b4;text-align:center;padding:60px 6vw 40
 <div class="hero"><img src="logo-black.png" alt="CJS monogram with crown"><h1>Luxury-inspired scents for every style and occasion</h1><p>A curated library of more than a thousand fragrances in 50ml, 100ml and 1/3oz roll-on sizes.</p><a class="btn" href="#collection">Explore the collection</a></div>
 <section id="best"><div class="wrap"><div class="eyebrow">Favorites</div><h2 class="title">Best Sellers</h2><div class="rule"></div><div class="grid" id="bestGrid"></div></div></section>
 <section id="collection" class="dark"><div class="wrap"><div class="eyebrow">The Library</div><h2 class="title">The Collection</h2><div class="rule"></div>
-<div class="tools"><input id="q" type="search" placeholder="Search by code, name or brand"><select id="g"><option value="">All</option><option>Men</option><option>Women</option><option>Unisex</option></select><select id="b"><option value="">All brands</option></select><select id="o"><option value="code">Sort: Code</option><option value="name">Sort: Name</option><option value="brand">Sort: Brand</option></select></div>
+<div class="tools"><input id="q" type="search" placeholder="Search by code, name or brand"><select id="g"><option value="">All</option><option>Men</option><option>Women</option><option>Unisex</option></select><select id="b"><option value="">All brands</option></select><select id="fm"><option value="">All scent families</option><option>Citrus</option><option>Floral</option><option>Woody</option><option>Amber</option><option>Gourmand</option><option>Fruity</option><option>Spicy</option><option>Aromatic</option><option>Green</option><option>Aquatic</option><option>Leather</option><option>Oud</option></select><select id="se"><option value="">All seasons</option><option>Spring &amp; Summer</option><option>Fall &amp; Winter</option><option>All Year</option></select><select id="o"><option value="code">Sort: Code</option><option value="name">Sort: Name</option><option value="brand">Sort: Brand</option></select></div>
 <div class="count" id="count"></div><div class="grid" id="grid"></div><div class="more"><button class="btn" id="more" style="color:#ffffff;border-color:#ffffff">Load more</button></div></div></section>
 <section id="about"><div class="wrap about"><div><div class="eyebrow" style="text-align:left">Our House</div><h2 class="title" style="text-align:left">About CJS Fragrances</h2><p>CJS Fragrances is a curated library of luxury-inspired scents, designed for every style and occasion. Each fragrance is listed by its CJS code, so finding and ordering your favorite is simple.</p><div class="sizes"><div>50ml</div><div>100ml</div><div>1/3oz roll-on</div></div></div><div style="text-align:center"><img src="logo-black.png" alt="" style="width:min(340px,80%)"></div></div></section>
 <section id="policies" style="background:#f7f5f0"><div class="wrap"><div class="eyebrow">Good to Know</div><h2 class="title">Ordering, Shipping &amp; Returns</h2><div class="rule"></div><div class="info"><div><h3>How to order</h3><p>Open any fragrance, choose a size (50ml $30, 100ml $55, 1/3oz roll-on $7), add it to your cart and check out securely with Stripe. Prefer to order by email? Send us an inquiry and we will help you directly.</p></div><div><h3>Shipping</h3><p>We ship within the United States via USPS Ground Advantage. Enter your ZIP code in the cart to see your USPS shipping cost before you pay. Delivery typically takes 2 to 7 business days after your order ships.</p></div><div><h3>Returns &amp; refunds</h3><p>[Add your return and refund policy here.]</p></div></div></div></section>
@@ -81,7 +82,7 @@ footer{background:var(--ink);color:#cfc6b4;text-align:center;padding:60px 6vw 40
 <div class="lab">Size</div><div class="opts" id="mo"></div>
 <div class="buyrow"><input type="number" id="mq" value="1" min="1" max="25" aria-label="Quantity"><button class="btn gold" id="ma">Add to cart</button></div>
 <a class="lnk" id="mi" href="#">Prefer to order by email? Send an inquiry</a>
-<div class="abt"><h3>About this scent</h3><div class="notes" id="mn"></div></div></div></div>
+<div class="abt"><h3>About this scent</h3><p id="md" style="margin:8px 0 0"></p><div class="facts" id="mf"></div><div class="notes" id="mn"></div></div></div></div>
 <div class="rel" id="mrw"><h3>More from <span id="mbn"></span></h3><div class="grid" id="mr"></div></div></div></div>
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer"><header><h2>Your Cart</h2><button class="x" id="dx" style="position:static" aria-label="Close">&times;</button></header><div class="dbody" id="dbody"></div>
@@ -95,11 +96,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const title=p=>p.d.split('\u2014').pop().replace(/^\s*Inspired by\s*/i,'').trim();
 const card=p=>`<div class="card" data-s="${p.s}"><div class="br">${esc(p.b)}</div><h3>${esc(p.c)}</h3><div style="font-size:15px;color:inherit;opacity:.8">${esc(p.d.split('\u2014').slice(1).join('\u2014').trim()||p.d)}</div><div class="tag">${p.g}</div></div>`;
 function render(reset){if(reset){shown=0;$('grid').innerHTML=''}const n=F.slice(shown,shown+STEP);$('grid').insertAdjacentHTML('beforeend',n.map(card).join(''));shown+=n.length;$('more').style.display=shown<F.length?'inline-block':'none';$('count').textContent=F.length.toLocaleString()+' fragrances'}
-function filter(){const q=$('q').value.toLowerCase().trim(),g=$('g').value,b=$('b').value,o=$('o').value;
-F=P.filter(p=>(!g||p.g===g)&&(!b||p.b===b)&&(!q||(p.c+' '+p.d+' '+p.b).toLowerCase().includes(q)));
+function filter(){const q=$('q').value.toLowerCase().trim(),g=$('g').value,b=$('b').value,o=$('o').value,fm=$('fm').value,se=$('se').value;
+F=P.filter(p=>(!g||p.g===g)&&(!b||p.b===b)&&(!fm||(p.f||[]).includes(fm))&&(!se||p.se===se)&&(!q||(p.c+' '+p.d+' '+p.b).toLowerCase().includes(q)));
 F.sort((a,c)=>o==='brand'?a.b.localeCompare(c.b)||a.c.localeCompare(c.c):o==='name'?title(a).localeCompare(title(c)):a.c.localeCompare(c.c));render(true)}
 function openP(s){const p=P.find(x=>x.s===s);if(!p)return;const nm=p.d.split('\u2014').slice(1).join('\u2014').trim()||p.d;
 $('mc').textContent=p.c;$('mt').textContent=nm.replace(/^\s*Inspired by\s*/i,'');$('ms').textContent=p.g+' \u00b7 Inspired by '+p.b;$('mb').textContent=p.b;
+$('md').textContent=p.ds||'';$('mf').innerHTML=[['Scent family',(p.f||[]).join(' \u00b7 ')],['Best season',p.se],['Best for',p.oc]].filter(x=>x[1]).map(x=>`<div><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('');
 $('mn').innerHTML=[['Top','The first impression',p.t],['Heart','The core of the scent',p.h],['Base','The notes that linger',p.n]].filter(x=>x[2]).map(x=>`<div><b>${x[0]}<small>${x[1]}</small></b><span>${esc(x[2])}</span></div>`).join('');
 $('mi').href='mailto:Sales@CJSFragrances.com?subject='+encodeURIComponent('Order inquiry: '+p.c)+'&body='+encodeURIComponent('Hello, I would like to order '+p.d+'.\nSize (50ml / 100ml / 1/3oz roll-on):\nQuantity:\n');
 const rel=P.filter(x=>x.b===p.b&&x.s!==p.s).slice(0,4);$('mbn').textContent=p.b;$('mr').innerHTML=rel.map(card).join('');$('mrw').style.display=rel.length?'block':'none';
@@ -107,7 +109,7 @@ cur=p;curSize='50ml';$('mq').value=1;drawOpts();$('m').classList.add('on');$('m'
 function closeP(){$('m').classList.remove('on');history.replaceState(null,'','#collection')}
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openP(c.dataset.s);if(e.target===$('m')||e.target===$('mx'))closeP()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeP();closeCart()}});
-['q','g','b','o'].forEach(i=>$(i).addEventListener('input',filter));$('more').onclick=()=>render(false);
+['q','g','b','o','fm','se'].forEach(i=>$(i).addEventListener('input',filter));$('more').onclick=()=>render(false);
 
 const SIZES={'50ml':{l:'50ml',p:30},'100ml':{l:'100ml',p:55},'roll':{l:'1/3oz roll-on',p:7}};
 let cart=[];try{cart=JSON.parse(localStorage.getItem('cjsCart')||'[]')}catch(e){}
